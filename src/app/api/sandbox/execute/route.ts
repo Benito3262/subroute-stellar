@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const body = (await request.json()) as ExecuteBody;
     const wallet = await requireSandbox();
     if (!wallet) {
-      return NextResponse.json({ error: "Sandbox wallet unavailable" }, { status: 500 });
+      return NextResponse.json({ error: "Testnet wallet unavailable" }, { status: 500 });
     }
 
     if (body.action === "register") {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { FALLBACK_SPLITS } from "@/lib/fallback";
 import { fetchHorizonTx, fetchSplitFromTx, lookupRule, readProtocolState } from "@/lib/stellar";
 import { explorerTx, SAMPLE_ROUTES } from "@/lib/stellar-config";
+import { publicResourceUrl } from "@/lib/public-url";
 import {
   buildPaymentRequired,
   encodePaymentRequiredHeader,
@@ -13,13 +14,13 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const muxed = request.nextUrl.searchParams.get("route") ?? SAMPLE_ROUTES[0].muxedAddress;
-  const paymentRequired = buildPaymentRequired(request.nextUrl.toString(), muxed);
+  const paymentRequired = buildPaymentRequired(publicResourceUrl(request), muxed);
   return paymentRequiredResponse(paymentRequired);
 }
 
 export async function POST(request: NextRequest) {
   const muxed = request.nextUrl.searchParams.get("route") ?? SAMPLE_ROUTES[0].muxedAddress;
-  const paymentRequired = buildPaymentRequired(request.nextUrl.toString(), muxed);
+  const paymentRequired = buildPaymentRequired(publicResourceUrl(request), muxed);
 
   const header =
     request.headers.get("payment-signature") ||
