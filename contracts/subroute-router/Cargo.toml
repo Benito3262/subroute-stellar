@@ -1,0 +1,16 @@
+[package]
+name = "subroute-router"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Single-contract multi-tenant revenue and x402 split router using CAP-0084 muxed IDs"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
