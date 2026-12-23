@@ -9,6 +9,10 @@ SubRoute connects two Protocol 30 headline releases:
 1. **CAP-0084 muxed contract addresses (`W...`)** — a 64-bit `(tenant_id, rule_id)` is packed into one Soroban router address, so a single contract can serve unlimited merchants and split rules.
 2. **x402 HTTP 402 payments** — a paywalled API returns a real `402 Payment Required` challenge targeting a tenant `W...` route. Settlement invokes the router, which atomically splits the payment in one Testnet ledger close.
 
+## Who it is for
+
+SubRoute is built for merchants, marketplaces, creator platforms and API providers on Stellar that need to split incoming payments across several parties, such as a platform fee, a collaborator share and a partner cut. Instead of deploying one contract per merchant, they register a split rule on the shared router and receive a dedicated `W...` route. AI agents and paid APIs can pay that route through the x402 flow, and the payment is divided automatically in the same transaction.
+
 ## Live Testnet deployment
 
 | Item | Value |
@@ -87,7 +91,11 @@ The x402 challenge uses scheme `exact` on `stellar:testnet`. `payTo` is the tena
 4. `/x402` — HTTP 402 playground with 1-click Testnet pay-and-split
 5. `/profile` — Varial/Freighter popup connect plus Friendbot sandbox wallet
 
-## Run locally
+## How to run
+
+The quickest way to try SubRoute is the live app at [https://subroute-pay.vercel.app](https://subroute-pay.vercel.app). Click **Sandbox wallet** and then **Pay & split on Testnet** to settle a real Testnet split without installing a browser extension.
+
+To run it locally:
 
 Requirements: Node 22+, Rust 1.91+, `wasm32v1-none`, Stellar CLI 30+.
 
@@ -102,7 +110,11 @@ npm run test:strkey
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Judges can click **Sandbox wallet** and then **Pay & split on Testnet** without installing a browser extension.
+Open [http://localhost:3000](http://localhost:3000), then click **Sandbox wallet** and **Pay & split on Testnet**.
+
+Environment variables: none are required. The app talks to the public Stellar Testnet RPC and uses the contract ID and sample routes committed in `src/lib/stellar-config.ts`.
+
+Notes on the current build: the Overview reads live from the Testnet contract and only falls back to a cached snapshot of the verified on-chain state if the RPC is unreachable. The one-click sandbox wallet keeps its Friendbot-funded Testnet key in an HTTP-only cookie so the demo can sign Testnet transactions on the server; it is for Testnet demonstration only.
 
 ## Redeploy the contract
 
