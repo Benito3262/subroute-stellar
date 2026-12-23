@@ -1,32 +1,30 @@
+import type { ReactNode } from "react";
+
 export function PageHeader({
-  kicker,
   title,
   copy,
+  actions,
 }: {
-  kicker: string;
   title: string;
   copy: string;
+  actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6">
-      <div className="text-[11px] uppercase tracking-[0.18em] text-[#7ee0d0]">{kicker}</div>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#8d97a6]">{copy}</p>
+    <div className="mb-7 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="min-w-0">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">{title}</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">{copy}</p>
+      </div>
+      {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
   );
 }
 
-export function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
+export function EmptyState({ title, copy }: { title: string; copy: string }) {
   return (
-    <div className="panel p-4">
-      <div className="text-xs text-[#8d97a6]">{label}</div>
-      <div className="mt-2 text-2xl font-semibold tracking-tight">{value}</div>
-      {hint ? <div className="mt-1 text-xs text-[#8d97a6]">{hint}</div> : null}
+    <div className="rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center">
+      <div className="font-medium text-slate-200">{title}</div>
+      <p className="mt-1 text-sm text-slate-400">{copy}</p>
     </div>
   );
-}
-
-export function shorten(value: string, size = 4) {
-  if (!value) return "";
-  return `${value.slice(0, size + 1)}…${value.slice(-size)}`;
 }

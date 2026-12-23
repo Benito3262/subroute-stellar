@@ -18,7 +18,7 @@ export async function POST() {
     });
   } catch (error) {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Unable to fund sandbox wallet" },
+      { error: error instanceof Error ? error.message : "Unable to fund Testnet wallet" },
       { status: 500 },
     );
   }

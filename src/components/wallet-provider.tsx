@@ -64,13 +64,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     try {
       const res = await fetch("/api/sandbox/fund", { method: "POST" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Friendbot funding failed");
+      if (!res.ok) throw new Error(data.error || "Unable to fund Testnet wallet");
       setKind("sandbox");
       setPublicKey(data.publicKey);
       setBalance(data.balance);
       localStorage.setItem("subroute.wallet", JSON.stringify({ kind: "sandbox", publicKey: data.publicKey }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Sandbox connection failed");
+      setError(err instanceof Error ? err.message : "Unable to create a Testnet wallet");
     } finally {
       setConnecting(false);
     }
@@ -83,7 +83,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       const varial = await import("@stellar/varial-sdk");
       const connected = await varial.isConnected();
       if (!connected.isConnected) {
-        throw new Error("Install the Varial / Freighter browser extension to connect on Testnet.");
+        throw new Error("Install Varial or Freighter to connect a Stellar wallet.");
       }
       const access = await varial.requestAccess();
       if (access.error || !access.address) {
@@ -145,7 +145,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (publicKey && kind === "varial") {
-      void refreshBalance();
+      void Promise.resolve().then(() => refreshBalance());
     }
   }, [kind, publicKey, refreshBalance]);
 
