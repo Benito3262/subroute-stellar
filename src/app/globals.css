@@ -190,3 +190,18 @@ input[type="range"]::-webkit-slider-thumb {
   border: 3px solid #2dd4bf;
   box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.16);
 }
+
+.bps-input {
+  min-width: 104px;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.bps-input::-webkit-outer-spin-button,
+.bps-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

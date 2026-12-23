@@ -177,7 +177,7 @@ export default function SplitsPage() {
           <div className="mt-4 space-y-2">
             {recipients.map((recipient, index) => (
               <div key={index} className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-                <div className="grid gap-2 sm:grid-cols-[1fr_80px_110px]">
+                <div className="grid gap-2 sm:grid-cols-[1fr_116px_110px]">
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SPLIT_COLORS[index % SPLIT_COLORS.length] }} />
                     <AddressField
@@ -188,7 +188,11 @@ export default function SplitsPage() {
                   </div>
                   <input
                     type="number"
-                    className="field tabular-nums"
+                    inputMode="numeric"
+                    min={0}
+                    max={10000}
+                    aria-label="Share in basis points"
+                    className="field bps-input tabular-nums text-center"
                     value={recipient.bps}
                     onChange={(e) => rebalance(index, Number(e.target.value))}
                   />
