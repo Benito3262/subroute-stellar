@@ -1,0 +1,26 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Node
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+.turbo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+.stellar
+identity
+
+# OS
+.DS_Store
+*.log
+
+# Test / coverage
+coverage
+.nyc_output
