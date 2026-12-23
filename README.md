@@ -1,6 +1,6 @@
 # SubRoute
 
-**Live app (Vercel):** [https://subroute-stellar.vercel.app](https://subroute-stellar.vercel.app)
+**Live app (Vercel):** [https://subroute-pay.vercel.app](https://subroute-pay.vercel.app)
 
 Single-contract multi-tenant revenue and x402 split router for **Stellar Hacks: Full Orbit 2026**.
 
